@@ -1,73 +1,44 @@
-# React + TypeScript + Vite
+# FavImage
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+FavImage is a small React + TypeScript app to save and browse your favorite image links directly in your browser using **localStorage**.
 
-Currently, two official plugins are available:
+### Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+* Built with **Vite**, **React**, **TypeScript**, **Tailwind CSS**, and **Motion**.
+* Saves images in the browser under a single key (`favimage_library`).
+* Easy to add, view, and delete images.
 
-## React Compiler
+### Quick Links
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+* **App entry:** [src/App.tsx](src/App.tsx)
+* **Types:** [`ImageRecord` / `ImageItem`](src/types.ts)
+* **Storage helper:** [src/services/storage.ts](src/services/storage.ts)
+* **Components:**
 
-## Expanding the ESLint configuration
+  * [Navbar](src/components/Navbar.tsx)
+  * [AddImageModal](src/components/AddImageModal.tsx)
+  * [ImageCard](src/components/ImageCard.tsx)
+  * [ImageViewer](src/components/ImageViewer.tsx)
+  * [ConfirmModal](src/components/ConfirmModal.tsx)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Important Details
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+* **Timestamps:** Stored as epoch numbers (`createdAt`), though some components can handle string timestamps.
+* **Storage key:** `favimage_library` in `localStorage`.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Getting Started
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Install dependencies:
+
+```sh
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. Start the app:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```sh
+npm run dev
 ```
+
+3. Open your browser `http://localhost:5173
+`
